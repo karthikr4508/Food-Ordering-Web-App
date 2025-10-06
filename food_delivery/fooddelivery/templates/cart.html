@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .cart-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 0;
+      list-style: none;
+      justify-content: flex-start;
+    }
+
+    .cart-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 220px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #fafafa;
+    }
+
+    .cart-item img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cart-name {
+      font-size: 1.1em;
+      margin-bottom: 6px;
+      text-align: center;
+      color: #222;
+      font-weight: bold;
+    }
+
+    .cart-qty {
+      color: #666;
+      font-size: 1em;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .cart-price {
+      color: #d35400;
+      font-size: 1em;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .cart-buttons {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .cart-buttons button {
+      padding: 8px 12px;
+      border-radius: 15px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+      font-size: 14px;
+      min-width: 90px;
+    }
+
+    .place-order-btn {
+      background-color: #27ae60;
+      color: white;
+    }
+
+    .place-order-btn:hover {
+      background-color: #1e8449;
+    }
+
+    .remove-cart-btn {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .remove-cart-btn:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+
+<body>
+  <a style="color: #d6e9c6; " href="{% url 'product_list' %}">Back to Products</a>
+  <h2 style="color: #ddd;">Your Cart</h2>
+
+  {% if messages %}
+  <ul style="list-style:none; padding:0;">
+    {% for message in messages %}
+    <li
+      style="background-color:#dff0d8; color:#3c763d; border:1px solid #d6e9c6; padding:10px; margin-bottom:15px; border-radius:5px;">
+      {{ message }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <ul class="cart-list">
+    {% for item in cart_items %}
+    <li class="cart-item">
+      <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+      <div class="cart-name">{{ item.product.name }}</div>
+      <div class="cart-qty">Quantity: {{ item.quantity }}</div>
+      <div class="cart-price">Price: ${{ item.product.price }}</div>
+
+      <div class="cart-buttons">
+
+        <form method="get" action="{% url 'razorpay_pay' item.id %}">
+          <button type="submit" class="place-order-btn">Place Order</button>
+        </form>
+
+
+
+        <form method="post" action="{% url 'remove_cart' item.id %}">
+          {% csrf_token %}
+          <button type="submit" class="remove-cart-btn">Remove</button>
+        </form>
+      </div>
+    </li>
+    {% empty %}
+    <li>Your cart is empty.</li>
+    {% endfor %}
+  </ul>
+</body>
+
+</html>

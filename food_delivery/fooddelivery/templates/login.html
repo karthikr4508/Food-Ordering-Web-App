@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <title>Login</title>
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      width: 360px;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 2.1rem;
+      color: #6e2c00;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    form input[type="text"],
+    form input[type="password"] {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 25px;
+      border: none;
+      border-bottom: 4px solid #ffa502;
+      border-radius: 0 0 15px 15px;
+      font-size: 16px;
+      color: #6e2c00;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    form input[type="text"]:focus,
+    form input[type="password"]:focus {
+      border-bottom-color: #ff7f50;
+      box-shadow: 0 4px 10px rgba(255, 127, 80, 0.35);
+    }
+
+    form button {
+      width: 100%;
+      padding: 14px;
+      background: #ff7f50;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 5px 15px rgba(255, 127, 80, 0.4);
+    }
+
+    form button:hover {
+      background-color: #e5593f;
+      box-shadow: 0 7px 25px rgba(229, 89, 63, 0.6);
+    }
+
+    .info-text {
+      margin-top: 22px;
+      font-size: 14px;
+      color: #804000;
+    }
+
+    .info-text a {
+      color: #ff7f50;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .info-text a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: #d63031;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Username" required autocomplete="username" />
+      <input type="password" name="password" placeholder="Password" required autocomplete="current-password" />
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="info-text">Don't have an account? <a href="{% url 'signup' %}">Sign up here</a></p>
+  </div>
+</body>
+
+</html>

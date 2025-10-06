@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Product List</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .search-bar-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 25px;
+      margin-bottom: 20px;
+    }
+
+    .page-header-container {
+      max-width: 900px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 15px;
+    }
+
+    .food-title {
+      display: flex;
+      font-size: 1.8em;
+      font-weight: bold;
+      color: whitesmoke;
+      margin-left: 300px;
+      padding: 20px;
+    }
+
+    .nav-links a {
+      margin-left: 15px;
+      color: #3498db;
+      font-weight: bold;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 0;
+      list-style: none;
+      justify-content: space-evenly;
+    }
+
+    .product-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 220px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 10px;
+      padding: 30px;
+      background: greenyellow;
+    }
+
+    .product-item img {
+      width: 240px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-size: 1.2em;
+      margin-bottom: 6px;
+      text-align: center;
+      color: #222;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .product-price {
+      color: #d35400;
+      font-size: 1em;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="search-bar-container">
+    <form method="get" style="width: 60%; display: flex; gap: 10px;">
+      <input type="search" name="q" placeholder="Search Food Items" value="{{ query }}" style="
+        flex: 1;
+        height: 36px;
+        border-radius: 18px;
+        border: 1px solid #ccc;
+        padding: 0 15px;
+        font-size: 16px;
+        outline: none;
+        box-sizing: border-box;
+      " />
+      <button type="submit" style="
+        height: 36px;
+        border-radius: 18px;
+        border: none;
+        background-color: #3498db;
+        color: white;
+        padding: 0 25px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      " onmouseover="this.style.backgroundColor='#2980b9';"
+        onmouseout="this.style.backgroundColor='#3498db';">Search</button>
+    </form>
+  </div>
+
+  <div class="page-header-container">
+    <div class="food-title">Food Items</div>
+    <div class="nav-links">
+      <a href="{% url 'cart' %}">View Cart</a> |
+      <a href="{% url 'logout' %}">Logout</a>
+    </div>
+  </div>
+
+  <ul class="product-list">
+    {% for product in products %}
+    <li class="product-item">
+      <a href="{% url 'product_detail' product.id %}" class="product-name">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {{ product.name }}
+      </a>
+      <div class="product-price">${{ product.price }}</div>
+    </li>
+    {% empty %}
+    <li style="color: aqua;">No products found.</li>
+    {% endfor %}
+  </ul>
+</body>
+
+</html>
